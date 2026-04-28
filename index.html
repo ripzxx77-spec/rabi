@@ -44,27 +44,6 @@
             if (group) {
                 satuMomenDiv.dataset.group = group;
             }
-
-            const iframe = document.getElementById('lazyIframe');
-
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        iframe.src = iframe.dataset.src;
-                        observer.unobserve(iframe);
-                    }
-                });
-            }, {
-                rootMargin: '0px 0px 200px 0px'
-            });
-
-            observer.observe(iframe);
-
-            // Set name
-            const guestName = getURLParameter("guest");
-            if (guestName) {
-            document.getElementById("inputname").value = guestName;
-            }
         });
 
         // Set a fallback timeout to hide loader after 10 seconds
@@ -133,8 +112,17 @@
         }
 
         @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 0.5; }
-            50% { transform: scale(1.2); opacity: 0.8; }
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
         }
 
         .spinner {
@@ -150,8 +138,13 @@
         }
 
         @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
         }
 
         /* Light Glassmorphism with Ethereal Theme */
@@ -208,10 +201,10 @@
             left: 0;
             height: 120px;
             width: 100%;
-            background: linear-gradient(135deg, 
-                rgba(255, 255, 255, 0.6) 0%, 
-                rgba(120, 157, 142, 0.2) 50%,
-                rgba(255, 255, 255, 0.4) 100%);
+            background: linear-gradient(135deg,
+                    rgba(255, 255, 255, 0.6) 0%,
+                    rgba(120, 157, 142, 0.2) 50%,
+                    rgba(255, 255, 255, 0.4) 100%);
             z-index: 2;
         }
 
@@ -322,18 +315,37 @@
         }
 
         @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
         }
 
         @keyframes bounce-2 {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(15px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(15px);
+            }
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
         }
 
         /* Luxury Button Styles with Gold Metallic */
@@ -343,7 +355,7 @@
             color: #0a1612;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4),
-                        0 0 30px rgba(212, 175, 55, 0.2);
+                0 0 30px rgba(212, 175, 55, 0.2);
             font-weight: 600;
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -371,7 +383,7 @@
             color: #0a1612;
             transform: translateY(-3px) scale(1.02);
             box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6),
-                        0 0 50px rgba(212, 175, 55, 0.4);
+                0 0 50px rgba(212, 175, 55, 0.4);
         }
 
         .btn-whatsapp {
@@ -380,7 +392,7 @@
             color: #ffffff;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4),
-                        0 0 30px rgba(37, 211, 102, 0.2);
+                0 0 30px rgba(37, 211, 102, 0.2);
             font-weight: 600;
             letter-spacing: 1px;
             position: relative;
@@ -407,39 +419,56 @@
             color: #ffffff;
             transform: translateY(-3px) scale(1.02);
             box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6),
-                        0 0 50px rgba(37, 211, 102, 0.4);
+                0 0 50px rgba(37, 211, 102, 0.4);
         }
 
         /* Particle Effect Background */
         @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.3; }
-            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.6; }
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.3;
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 0.6;
+            }
         }
 
         /* Metallic Shimmer Effect */
         @keyframes shimmer {
-            0% { background-position: -1000px 0; }
-            100% { background-position: 1000px 0; }
+            0% {
+                background-position: -1000px 0;
+            }
+
+            100% {
+                background-position: 1000px 0;
+            }
         }
 
         .shimmer-effect {
-            background: linear-gradient(90deg, 
-                transparent, 
-                rgba(212, 175, 55, 0.2), 
-                transparent);
+            background: linear-gradient(90deg,
+                    transparent,
+                    rgba(212, 175, 55, 0.2),
+                    transparent);
             background-size: 1000px 100%;
             animation: shimmer 3s infinite;
         }
 
         /* Gold Glow Animation */
         @keyframes glow {
-            0%, 100% { 
+
+            0%,
+            100% {
                 box-shadow: 0 0 20px rgba(212, 175, 55, 0.4),
-                            0 0 40px rgba(212, 175, 55, 0.2);
+                    0 0 40px rgba(212, 175, 55, 0.2);
             }
-            50% { 
+
+            50% {
                 box-shadow: 0 0 30px rgba(212, 175, 55, 0.6),
-                            0 0 60px rgba(212, 175, 55, 0.4);
+                    0 0 60px rgba(212, 175, 55, 0.4);
             }
         }
 
@@ -449,19 +478,51 @@
 
         /* Luxury Border Animation */
         @keyframes borderGlow {
-            0%, 100% { border-color: rgba(212, 175, 55, 0.3); }
-            50% { border-color: rgba(212, 175, 55, 0.8); }
+
+            0%,
+            100% {
+                border-color: rgba(212, 175, 55, 0.3);
+            }
+
+            50% {
+                border-color: rgba(212, 175, 55, 0.8);
+            }
         }
 
         .border-glow {
             animation: borderGlow 2s ease-in-out infinite;
         }
-        .bank-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-        .bank-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.1) !important; }
-        .btn-pink { background-color: var(--inv-accent); color: var(--btn-color); border: none; }
-        .btn-pink:hover { opacity: 0.8; color: var(--btn-color); }
-        .btn-whatsapp { background-color: #25d366; color: white; border: none; }
-        .btn-whatsapp:hover { background-color: #128c7e; color: white; }
+
+        .bank-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .bank-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        .btn-pink {
+            background-color: var(--inv-accent);
+            color: var(--btn-color);
+            border: none;
+        }
+
+        .btn-pink:hover {
+            opacity: 0.8;
+            color: var(--btn-color);
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: white;
+            border: none;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128c7e;
+            color: white;
+        }
     </style>
 
     <link rel="stylesheet" href="css/inline_styles.css">
@@ -523,8 +584,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tl animate-slight"
@@ -556,8 +616,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tr animate-slight"
@@ -588,8 +647,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-bl kupu-style"
@@ -621,8 +679,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-br kupu-style"
@@ -691,8 +748,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tl animate-slight"
@@ -724,8 +780,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tr animate-slight"
@@ -756,8 +811,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-bl kupu-style"
@@ -789,8 +843,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-br kupu-style"
@@ -805,21 +858,17 @@
                                             <div
                                                 class="px-2 h-100 d-flex flex-column justify-content-center align-items-center">
                                                 <div class="mx-auto animate__animated animate__zoomIn animate__slower"
-                                                    style="background-image: url(image/flower.webp); background-size: contain; background-repeat: no-repeat; background-position: center center; padding: 3rem 0px; width: 200px;">
-                                                    <div class="d-flex justify-content-center image-editable">
-                                                        <div class="editable h3 mb-0 font-accent"
-                                                            style="font-size: 70px; transform: translate(10px, -10px); font-weight: 200;">
-                                                            C</div>
-                                                        <div class="editable h3 mb-0 font-accent"
-                                                            style="font-size: 70px; transform: translate(-10px, 10px); font-weight: 200;">
-                                                            C</div>
-                                                    </div>
+                                                    style="width: 200px;">
+                                                    <img src="image/foto/logo.png" alt="Logo" draggable="false"
+                                                        style="width: 100%; height: auto;">
                                                 </div>
                                                 <div class="mb-4 text-center animate__animated animate__fadeInUp animate__slower"
                                                     style="animation-delay: 500ms;">
                                                     <div class="editable color-accent font-latin"
-                                                        style="font-size: 34px; line-height: 1.2;">Aris &amp; Sandra</div>
-                                                    <div class="editable" style="font-size: 14.4px;">Senin, 18 Mei 2026</div>
+                                                        style="font-size: 34px; line-height: 1.2;">Aris &amp; Sandra
+                                                    </div>
+                                                    <div class="editable" style="font-size: 14.4px;">Senin, 18 Mei 2026
+                                                    </div>
                                                 </div>
                                                 <div class="text-center animate__animated animate__fadeInUp animate__slower"
                                                     style="animation-delay: 1000ms;">
@@ -861,8 +910,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tl animate-slight"
@@ -894,8 +942,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tr animate-slight"
@@ -926,8 +973,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-bl kupu-style"
@@ -959,8 +1005,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-br kupu-style"
@@ -985,7 +1030,8 @@
                                                     <div class="editable color-accent h4 mb-2 animate__animated animate__fadeInLeft animate__slower text-shadow-white"
                                                         style="font-size: 23px;">Sandra Widia Ningsih</div>
                                                     <div class="editable animate__animated animate__zoomIn animate__slower text-shadow-black"
-                                                        style="font-size: 14.4px;">Putri Bungsu  Bpk. Suhanda (Anda) Alm<br>Ibu Samsiah(Iyah) Almh
+                                                        style="font-size: 14.4px;">Putri Bungsu Bpk. Suhanda (Anda)
+                                                        Alm<br>Ibu Samsiah(Iyah) Almh
                                                     </div>
                                                 </div>
                                                 <div class="mt-4 mb-3 editable text-center animate__animated animate__zoomIn animate__slower font-italic font-accent"
@@ -995,7 +1041,8 @@
                                                     <div class="editable color-accent h4 mb-2 animate__animated animate__fadeInRight animate__slower text-shadow-white"
                                                         style="font-size: 23px;">Muhamad Aris</div>
                                                     <div class="editable animate__animated animate__zoomIn animate__slower text-shadow-black"
-                                                        style="font-size: 14.4px;">Putra Ketiga Bpk. Ngatemin<br>Ibu Sarmi(Alm), Ibu Ngatirah</div>
+                                                        style="font-size: 14.4px;">Putra Ketiga Bpk. Ngatemin<br>Ibu
+                                                        Sarmi(Alm), Ibu Ngatirah</div>
                                                 </div>
                                             </div>
                                         </div>
@@ -1024,8 +1071,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top;">
+                                                            class="w-100" style="transform-origin: center top;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tl animate-slight"
@@ -1057,8 +1103,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tr animate-slight"
@@ -1089,8 +1134,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-bl  kupu-style"
@@ -1122,8 +1166,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-br  kupu-style"
@@ -1138,15 +1181,9 @@
                                             <div class="d-flex justify-content-center align-items-center flex-column"
                                                 style="height: 100%;">
                                                 <div class="mx-auto animate__animated animate__zoomIn animate__slower"
-                                                    style="background-image: url(image/flower.webp); background-size: contain; background-repeat: no-repeat; background-position: center center; padding: 3rem 0px; width: 200px;">
-                                                    <div class="d-flex justify-content-center image-editable">
-                                                        <div class="editable h3 mb-0 font-accent"
-                                                            style="font-size: 70px; transform: translate(10px, -10px); font-weight: 200;">
-                                                            C</div>
-                                                        <div class="editable h3 mb-0 font-accent"
-                                                            style="font-size: 70px; transform: translate(-10px, 10px); font-weight: 200;">
-                                                            C</div>
-                                                    </div>
+                                                    style="width: 200px;">
+                                                    <img src="image/foto/logo.png" alt="Logo" draggable="false"
+                                                        style="width: 100%; height: auto;">
                                                 </div>
                                                 <div class="mb-5 mt-4 text-center w-100 p-4 glass-effect rounded d-flex flex-column justify-content-center align-items-center position-relative animate__animated animate__zoomIn animate__slower"
                                                     style="box-shadow: rgba(0, 0, 0, 0.15) 0px 0.5rem 1rem !important; max-width: 280px;">
@@ -1174,9 +1211,12 @@
                                                             <div class="editable font-weight-bold"
                                                                 style="font-size: 14.4px;">Kediaman Mempelai Wanita
                                                             </div>
-                                                            <div class="editable" style="font-size: 12px;">Kp. Ngarak RT. 03/02 Ds. Sukadami Kec. Cikarang Selatan Kab. Bekasi</div>
+                                                            <div class="editable" style="font-size: 12px;">Kp. Nagrak
+                                                                RT. 03/02 Ds. Sukadami Kec. Cikarang Selatan Kab. Bekasi
+                                                            </div>
                                                         </div>
-                                                    </div><a href="maps" target="_blank" rel="noreferrer noopener"
+                                                    </div><a href="https://maps.app.goo.gl/B6QHJj7GQ1aDtGv58?g_st=ac"
+                                                        target="_blank" rel="noreferrer noopener"
                                                         class="link mx-auto btn btn-primary rounded-pill animate__animated animate__fadeInUp animate__slow"
                                                         style="max-width: 200px; font-size: 14px; animation-delay: 1.5s;">Petunjuk
                                                         Ke Lokasi</a>
@@ -1208,8 +1248,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tl animate-slight"
@@ -1241,8 +1280,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tr animate-slight"
@@ -1273,8 +1311,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-bl kupu-style"
@@ -1306,8 +1343,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-br kupu-style"
@@ -1322,15 +1358,9 @@
                                             <div class="d-flex justify-content-center align-items-center flex-column"
                                                 style="height: 100%;">
                                                 <div class="mx-auto animate__animated animate__zoomIn animate__slower"
-                                                    style="background-image: url(image/flower.webp); background-size: contain; background-repeat: no-repeat; background-position: center center; padding: 3rem 0px; width: 200px;">
-                                                    <div class="d-flex justify-content-center image-editable">
-                                                        <div class="editable h3 mb-0 font-accent"
-                                                            style="font-size: 70px; transform: translate(10px, -10px); font-weight: 200;">
-                                                            C</div>
-                                                        <div class="editable h3 mb-0 font-accent"
-                                                            style="font-size: 70px; transform: translate(-10px, 10px); font-weight: 200;">
-                                                            C</div>
-                                                    </div>
+                                                    style="width: 200px;">
+                                                    <img src="image/foto/logo.png" alt="Logo" draggable="false"
+                                                        style="width: 100%; height: auto;">
                                                 </div>
                                                 <div class="mb-5 mt-4 text-center w-100 p-4 glass-effect rounded d-flex flex-column justify-content-center align-items-center position-relative animate__animated animate__zoomIn animate__slower"
                                                     style="box-shadow: rgba(0, 0, 0, 0.15) 0px 0.5rem 1rem !important; max-width: 280px;">
@@ -1358,9 +1388,12 @@
                                                             <div class="editable font-weight-bold"
                                                                 style="font-size: 14.4px;">Kediaman Mempelai Wanita
                                                             </div>
-                                                            <div class="editable" style="font-size: 12px;">Kp. Ngarak RT. 03/02 Ds. Sukadami Kec. Cikarang Selatan Kab. Bekasi</div>
+                                                            <div class="editable" style="font-size: 12px;">Kp. Nagrak
+                                                                RT. 03/02 Ds. Sukadami Kec. Cikarang Selatan Kab. Bekasi
+                                                            </div>
                                                         </div>
-                                                    </div><a href="maps" target="_blank" rel="noreferrer noopener"
+                                                    </div><a href="https://maps.app.goo.gl/B6QHJj7GQ1aDtGv58?g_st=ac"
+                                                        target="_blank" rel="noreferrer noopener"
                                                         class="link mx-auto btn btn-primary rounded-pill animate__animated animate__fadeInUp animate__slow"
                                                         style="max-width: 200px; font-size: 14px; animation-delay: 1.5s;">Petunjuk
                                                         Ke Lokasi</a>
@@ -1392,8 +1425,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tl animate-slight"
@@ -1425,8 +1457,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tr animate-slight"
@@ -1457,8 +1488,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-bl"
@@ -1490,8 +1520,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-br"
@@ -1507,25 +1536,14 @@
                                                 style="height: 100%;">
                                                 <div style="width: 100%;">
                                                     <div>
-                                                        <div id="iframeContainer"
-                                                            class="animate__animated animate__fadeInDown animate__slow"
-                                                            style="width: 90%; margin: auto auto 20px; border-radius: 10px; overflow: hidden; padding-bottom: 70%; position: relative;  box-shadow: 0 4px 8px rgba(255, 255, 255, 0.5);">
-                                                            <iframe id="lazyIframe" width="100%" height="100%"
-                                                                allowfullscreen="allowfullscreen" class="maps-embed"
-                                                                loading="lazy"
-                                                                style="border: 0; position: absolute; opacity: 0.7;"
-                                                                data-src="maps-embedded.html">
-                                                            </iframe>
-                                                        </div>
-                                                        <button
-                                                            class="btn-maps btn btn-sm btn-pilled btn-block btn-accent mt-1 mb-4">Edit
-                                                            Denah Lokasi</button>
                                                         <div
                                                             class="text-center animate__animated animate__fadeInUp animate__slow">
                                                             <div class="color-accent editable font-weight-bold"
                                                                 style="font-size: 14px;">KEDIAMAN MEMPELAI WANITA</div>
-                                                            <div class="editable mb-3" style="font-size: 14px;">Kp. Ngarak RT. 03/02 Ds. Sukadami Kec. Cikarang Selatan Kab. Bekasi</div>
-                                                            <a href="maps"
+                                                            <div class="editable mb-3" style="font-size: 14px;">Kp.
+                                                                Nagrak RT. 03/02 Ds. Sukadami Kec. Cikarang Selatan Kab.
+                                                                Bekasi</div>
+                                                            <a href="https://maps.app.goo.gl/B6QHJj7GQ1aDtGv58?g_st=ac"
                                                                 target="_blank" rel="noreferrer noopener"
                                                                 class="btn-maps-link mx-auto btn btn-primary rounded-pill animate__animated animate__fadeInUp animate__slow"
                                                                 style="gap: 8px;">
@@ -1545,7 +1563,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_1.webp" alt="flowers" draggable="false"
-                                                            class="w-100" >
+                                                            class="w-100">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tl animate-left"
@@ -1561,8 +1579,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tl animate-slight"
@@ -1570,7 +1587,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_4.webp" alt="flowers" draggable="false"
-                                                            class="w-100" >
+                                                            class="w-100">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tr"
@@ -1578,7 +1595,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_1.webp" alt="flowers" draggable="false"
-                                                            class="w-100" >
+                                                            class="w-100">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tr animate-left"
@@ -1594,8 +1611,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tr animate-slight"
@@ -1603,7 +1619,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_4.webp" alt="flowers" draggable="false"
-                                                            class="w-100" >
+                                                            class="w-100">
                                                     </div>
                                                 </div>
                                                 <div class="frame-bl animate-left"
@@ -1627,8 +1643,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-br animate-left"
@@ -1644,7 +1659,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_0.webp" alt="flowers" draggabre="false"
-                                                            class="w-100" >
+                                                            class="w-100">
                                                     </div>
                                                 </div>
                                                 <div class="frame-br animate-left"
@@ -1652,39 +1667,33 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                             </div>
                                             <div
                                                 class="px-2 h-100 w-100 d-flex flex-column justify-content-center align-items-center">
                                                 <div class="mx-auto animate__animated animate__zoomIn animate__slower"
-                                                    style="background-image: url(image/flower.webp); background-size: contain; background-repeat: no-repeat; background-position: center center; padding: 0.5rem 0 0; width: 200px;">
-                                                    <div class="d-flex justify-content-center image-editable">
-                                                        <div class="editable h3 mb-0 font-accent"
-                                                            style="font-size: 70px; transform: translate(10px, -10px); font-weight: 200; color: var(--inv-accent);">
-                                                            C</div>
-                                                        <div class="editable h3 mb-0 font-accent"
-                                                            style="font-size: 70px; transform: translate(-10px, 10px); font-weight: 200; color: var(--inv-accent);">
-                                                            C</div>
-                                                    </div>
+                                                    style="width: 200px;">
+                                                    <img src="image/foto/logo.png" alt="Logo" draggable="false"
+                                                        style="width: 100%; height: auto;">
                                                 </div>
                                                 <div class="text-center color-accent h4 mb-2 editable animate__animated animate__fadeInDown animate__slow font-latin"
                                                     style="font-size: 32px;">Galeri Foto</div>
                                                 <div class="w-100 px-4">
-                                                    <div class="gallery-slider animate__animated animate__fadeInUp animate__slow" id="mainGallerySlider">
+                                                    <div class="gallery-slider animate__animated animate__fadeInUp animate__slow"
+                                                        id="mainGallerySlider">
                                                         <div class="gallery-item active">
-                                                            <img src="image/foto/1.png" alt="Moment 1" loading="lazy">
+                                                            <img src="image/foto/1.jpeg" alt="Moment 1" loading="lazy">
                                                         </div>
                                                         <div class="gallery-item">
-                                                            <img src="image/foto/2.png" alt="Moment 2" loading="lazy">
+                                                            <img src="image/foto/2.jpeg" alt="Moment 2" loading="lazy">
                                                         </div>
                                                         <div class="gallery-item">
-                                                            <img src="image/foto/3.jpg" alt="Moment 3" loading="lazy">
+                                                            <img src="image/foto/3.jpeg" alt="Moment 3" loading="lazy">
                                                         </div>
                                                     </div>
-                                                    
+
                                                     <div class="gallery-controls">
                                                         <div class="gallery-btn" onclick="moveGallery(-1)">
                                                             <i class="icon ph-bold ph-caret-left"></i>
@@ -1721,8 +1730,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tl animate-slight"
@@ -1754,8 +1762,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tr animate-slight"
@@ -1786,8 +1793,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-bl kupu-style"
@@ -1819,8 +1825,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-br kupu-style"
@@ -1835,15 +1840,9 @@
                                             <div
                                                 class="h-100 d-flex flex-column justify-content-center align-items-center">
                                                 <div class="mx-auto animate__animated animate__zoomIn animate__slower"
-                                                    style="background-image: url(image/flower.webp); background-size: contain; background-repeat: no-repeat; background-position: center center; padding: 3rem 0px; width: 200px;">
-                                                    <div class="d-flex justify-content-center image-editable">
-                                                        <div class="editable h3 mb-0 font-accent"
-                                                            style="font-size: 70px; transform: translate(10px, -10px); font-weight: 200;">
-                                                            C</div>
-                                                        <div class="editable h3 mb-0 font-accent"
-                                                            style="font-size: 70px; transform: translate(-10px, 10px); font-weight: 200;">
-                                                            C</div>
-                                                    </div>
+                                                    style="width: 200px;">
+                                                    <img src="image/foto/logo.png" alt="Logo" draggable="false"
+                                                        style="width: 100%; height: auto;">
                                                 </div>
                                                 <div style="width: 100%;">
                                                     <div class="text-center color-accent h4 mb-4 editable animate__animated animate__fadeInDown animate__slow font-latin"
@@ -1887,9 +1886,13 @@
                                                     <div>
                                                         <div class="text-center">
                                                             <div class="editable mb-4 animate__animated animate__fadeInUp animate__slower"
-                                                                style="font-size: 14.4px;">Kirim ucapan & doa restu<br>untuk
+                                                                style="font-size: 14.4px;">Kirim ucapan & doa
+                                                                restu<br>untuk
                                                                 mempelai</div>
-                                                             <button class="btn-rsvp btn btn-primary mx-auto rounded-pill mb-4 animate__animated animate__fadeInUp animate__slow" style="gap: 8px;">Kirim Ucapan <i class="icon ph-fill ph-chat-circle-text"></i></button>
+                                                            <button
+                                                                class="btn-rsvp btn btn-primary mx-auto rounded-pill mb-4 animate__animated animate__fadeInUp animate__slow"
+                                                                style="gap: 8px;">Kirim Ucapan <i
+                                                                    class="icon ph-fill ph-chat-circle-text"></i></button>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -1920,8 +1923,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tl animate-slight"
@@ -1953,8 +1955,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tr animate-slight"
@@ -1985,8 +1986,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-bl kupu-style"
@@ -2018,8 +2018,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-br kupu-style"
@@ -2031,46 +2030,40 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="h-100 d-flex flex-column justify-content-center align-items-center">
+                                            <div
+                                                class="h-100 d-flex flex-column justify-content-center align-items-center">
                                                 <div class="w-100 px-4">
-                                                    <section style="background-color: rgba(255, 255, 255, 0.4); padding: 1.2rem; border-radius: 1.5rem; max-width: 600px; margin: auto;" class="glass-effect-2 animate__animated animate__fadeInUp animate__slow">
-                                                        <div class="h4 mb-2 text-center color-accent font-latin" style="font-size: 30px;">Digital Gift</div>
-                                                        
-                                                        <div class="bank-card animate__animated animate__fadeIn animate__slow" style="display: flex; align-items: center; margin-top: 0.6rem; background: rgba(255, 255, 255, 0.8); padding: 10px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid rgba(212, 175, 55, 0.3);">
-                                                            <img src="image/bri-logo.webp" alt="BRI" style="width: 35px; height: 35px; border-radius: 50%; margin-right: 0.8rem; border: 1px solid #eee;" />
-                                                            <div style="flex-grow: 1; overflow: hidden;">
-                                                                <p style="margin: 0; color: #333; font-weight: bold; font-family: 'Jost', sans-serif; font-size: 13px;">223601003860539</p>
-                                                                <p style="margin: 0; color: #666; font-size: 10px; font-family: 'Jost', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Aris - BRI</p>
-                                                            </div>
-                                                            <button onclick="copyRekening('223601003860539', this)" class="btn btn-sm btn-pink rounded-pill" style="font-size: 12px; padding: 2px 8px;"><i class="icon ph-fill ph-copy"></i></button>
-                                                        </div>
+                                                    <section
+                                                        style="background-color: rgba(255, 255, 255, 0.4); padding: 1.2rem; border-radius: 1.5rem; max-width: 600px; margin: auto;"
+                                                        class="glass-effect-2 animate__animated animate__fadeInUp animate__slow">
+                                                        <div class="h4 mb-2 text-center color-accent font-latin"
+                                                            style="font-size: 30px;">Digital Gift</div>
 
-                                                        <div class="bank-card animate__animated animate__fadeIn animate__slow" style="display: flex; align-items: center; margin-top: 0.6rem; background: rgba(255, 255, 255, 0.8); padding: 10px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid rgba(212, 175, 55, 0.3); animation-delay: 0.2s;">
-                                                            <img src="image/mandiri-logo.webp" alt="Mandiri" style="width: 35px; height: 35px; border-radius: 50%; margin-right: 0.8rem; border: 1px solid #eee;" />
+                                                        <div class="bank-card animate__animated animate__fadeIn animate__slow"
+                                                            style="display: flex; align-items: center; margin-top: 0.6rem; background: rgba(255, 255, 255, 0.8); padding: 10px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid rgba(212, 175, 55, 0.3);">
+                                                            <img src="image/bri-logo.webp" alt="BRI"
+                                                                style="width: 35px; height: 35px; border-radius: 50%; margin-right: 0.8rem; border: 1px solid #eee;" />
                                                             <div style="flex-grow: 1; overflow: hidden;">
-                                                                <p style="margin: 0; color: #333; font-weight: bold; font-family: 'Jost', sans-serif; font-size: 13px;">1360031789040</p>
-                                                                <p style="margin: 0; color: #666; font-size: 10px; font-family: 'Jost', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Ahmad Sandra Y. - Mandiri</p>
+                                                                <p
+                                                                    style="margin: 0; color: #333; font-weight: bold; font-family: 'Jost', sans-serif; font-size: 13px;">
+                                                                    589301010593534</p>
+                                                                <p
+                                                                    style="margin: 0; color: #666; font-size: 10px; font-family: 'Jost', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                                                                    Warti - BRI</p>
                                                             </div>
-                                                            <button onclick="copyRekening('1360031789040', this)" class="btn btn-sm btn-pink rounded-pill" style="font-size: 12px; padding: 2px 8px;"><i class="icon ph-fill ph-copy"></i></button>
-                                                        </div>
-
-                                                        <div class="bank-card animate__animated animate__fadeIn animate__slow" style="display: flex; align-items: center; margin-top: 0.6rem; background: rgba(255, 255, 255, 0.8); padding: 10px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid rgba(212, 175, 55, 0.3); animation-delay: 0.4s;">
-                                                            <img src="image/bni-logo.png" alt="BNI" style="width: 35px; height: 35px; border-radius: 50%; margin-right: 0.8rem; border: 1px solid #eee; background: white;" />
-                                                            <div style="flex-grow: 1; overflow: hidden;">
-                                                                <p style="margin: 0; color: #333; font-weight: bold; font-family: 'Jost', sans-serif; font-size: 13px;">1957663677</p>
-                                                                <p style="margin: 0; color: #666; font-size: 10px; font-family: 'Jost', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Ahmad Sandra Y. - BNI</p>
-                                                            </div>
-                                                            <button onclick="copyRekening('1957663677', this)" class="btn btn-sm btn-pink rounded-pill" style="font-size: 12px; padding: 2px 8px;"><i class="icon ph-fill ph-copy"></i></button>
-                                                        </div>
-
-                                                        <div class="bank-card animate__animated animate__fadeIn animate__slow" style="display: flex; flex-direction: column; align-items: center; margin-top: 0.8rem; background: rgba(255, 255, 255, 0.8); padding: 8px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid rgba(212, 175, 55, 0.3); animation-delay: 0.6s; cursor: pointer;" onclick="showModal(qrisModal)">
-                                                            <img src="image/qris.jpeg" alt="QRIS" style="width: 100%; max-width: 120px; height: auto; border-radius: 8px; border: 1px solid #eee; margin-bottom: 4px;" />
-                                                            <p style="margin: 0; color: #666; font-size: 9px; font-family: 'Jost', sans-serif;">Klik untuk perbesar <i class="ph ph-magnifying-glass-plus"></i></p>
+                                                            <button onclick="copyRekening('589301010593534', this)"
+                                                                class="btn btn-sm btn-pink rounded-pill"
+                                                                style="font-size: 12px; padding: 2px 8px;"><i
+                                                                    class="icon ph-fill ph-copy"></i></button>
                                                         </div>
 
                                                         <div class="text-center mt-2">
-                                                            <a href="https://wa.me/6285608951053?text=Halo%20Sandra%20Widia%20Ningsih%20%26%20Muhamad%20Aris%2C%20selamat%20menempuh%20hidup%20baru%21%20Saya%20ingin%20memberikan%20hadiah%20melalui%20transfer%20bank%20sebagai%20ucapan%20selamat.%0A%0ASemoga%20pernikahan%20kalian%20penuh%20kebahagiaan%20dan%20keberkahan." target="_blank" class="btn btn-whatsapp btn-sm rounded-pill" style="font-size: 11px; padding: 4px 15px;">
-                                                                <i class="icon ph-fill ph-whatsapp-logo"></i> Konfirmasi Transfer
+                                                            <a href="https://wa.me/62895331537399?text=Halo%20Sandra%20Widia%20Ningsih%20%26%20Muhamad%20Aris%2C%20selamat%20menempuh%20hidup%20baru%21%20Saya%20ingin%20memberikan%20hadiah%20melalui%20transfer%20bank%20sebagai%20ucapan%20selamat.%0A%0ASemoga%20pernikahan%20kalian%20penuh%20kebahagiaan%20dan%20keberkahan."
+                                                                target="_blank"
+                                                                class="btn btn-whatsapp btn-sm rounded-pill"
+                                                                style="font-size: 11px; padding: 4px 15px;">
+                                                                <i class="icon ph-fill ph-whatsapp-logo"></i> Konfirmasi
+                                                                Transfer
                                                             </a>
                                                         </div>
                                                     </section>
@@ -2102,8 +2095,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tl animate-slight"
@@ -2135,8 +2127,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInTopLeft animate__slower">
                                                         <img src="image/top_3.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center top; ">
+                                                            class="w-100" style="transform-origin: center top; ">
                                                     </div>
                                                 </div>
                                                 <div class="frame-tr animate-slight"
@@ -2167,8 +2158,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-bl kupu-style"
@@ -2200,8 +2190,7 @@
                                                     <div
                                                         class="animate__animated animate__fadeInBottomLeft animate__slower">
                                                         <img src="image/bottom_2.webp" alt="flowers" draggable="false"
-                                                            class="w-100"
-                                                            style="transform-origin: center bottom;">
+                                                            class="w-100" style="transform-origin: center bottom;">
                                                     </div>
                                                 </div>
                                                 <div class="frame-br kupu-style"
@@ -2216,15 +2205,9 @@
                                             <div
                                                 class="h-100 px-2 watermark d-flex flex-column justify-content-center align-items-center">
                                                 <div class="mx-auto animate__animated animate__zoomIn animate__slower"
-                                                    style="background-image: url(image/flower.webp); background-size: contain; background-repeat: no-repeat; background-position: center center; padding: 3rem 0px; width: 200px;">
-                                                    <div class="d-flex justify-content-center image-editable">
-                                                        <div class="editable h3 mb-0 font-accent"
-                                                            style="font-size: 70px; transform: translate(10px, -10px); font-weight: 200;">
-                                                            C</div>
-                                                        <div class="editable h3 mb-0 font-accent"
-                                                            style="font-size: 70px; transform: translate(-10px, 10px); font-weight: 200;">
-                                                            C</div>
-                                                    </div>
+                                                    style="width: 200px;">
+                                                    <img src="image/foto/logo.png" alt="Logo" draggable="false"
+                                                        style="width: 100%; height: auto;">
                                                 </div>
                                                 <div class="w-100">
                                                     <div class="text-center">
@@ -2319,12 +2302,13 @@
                             </ul>
                         </div>
                         <div class="floating-action d-flex align-items-end flex-column" style="z-index: 9999;">
-                                <button id="btnQrModal" onclick="showModal(qrModal)" class="btn btn-float" style="display: none;">
-                                    <i class="icon ph-fill ph-gift" style="font-size: 28px;"></i>
-                                </button> 
+                            <button id="btnQrModal" onclick="showModal(qrModal)" class="btn btn-float"
+                                style="display: none;">
+                                <i class="icon ph-fill ph-gift" style="font-size: 28px;"></i>
+                            </button>
 
-                            
-                                <button id="btnAutoplay" class="btn btn-float" hidden><svg
+
+                            <button id="btnAutoplay" class="btn btn-float" hidden><svg
                                     xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor"
                                     viewBox="0 0 256 256" class="play">
                                     <path
@@ -2337,7 +2321,7 @@
                                     </path>
                                 </svg></button>
 
-                                <button id="btnMusic" onclick="playMusic()" class="btn btn-float playing"><svg
+                            <button id="btnMusic" onclick="playMusic()" class="btn btn-float playing"><svg
                                     xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor"
                                     viewBox="0 0 256 256" class="play">
                                     <path
@@ -2348,7 +2332,7 @@
                                     <path
                                         d="M160,32V224a8,8,0,0,1-12.91,6.31L77.25,176H32a16,16,0,0,1-16-16V96A16,16,0,0,1,32,80H77.25l69.84-54.31A8,8,0,0,1,160,32Zm32,64a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V104A8,8,0,0,0,192,96Zm32-16a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,224,80Z">
                                     </path>
-                                </svg></button> 
+                                </svg></button>
                         </div>
                     </div>
                 </div>
@@ -2373,14 +2357,18 @@
         </div>
         <div id="qrisModal" tabindex="-1" role="dialog" aria-hidden="true" class="modal fade">
             <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content glass-effect-2" style="background: rgba(255, 255, 255, 0.95); border-radius: 20px; border: none; padding: 20px;">
+                <div class="modal-content glass-effect-2"
+                    style="background: rgba(255, 255, 255, 0.95); border-radius: 20px; border: none; padding: 20px;">
                     <div class="text-right">
-                        <button onclick="closeModal(qrisModal)" type="button" style="background: none; border: none; font-size: 32px; color: #999; line-height: 1;">&times;</button>
+                        <button onclick="closeModal(qrisModal)" type="button"
+                            style="background: none; border: none; font-size: 32px; color: #999; line-height: 1;">&times;</button>
                     </div>
                     <div class="text-center">
                         <h4 class="color-accent font-latin mb-3" style="font-size: 32px;">QRIS Digital Gift</h4>
-                        <img src="image/qris.jpeg" alt="QRIS" style="width: 100%; max-width: 300px; height: auto; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);" />
-                        <p class="mt-3 text-muted" style="font-size: 14px; font-family: 'Jost', sans-serif;">Silahkan scan kode QR di atas</p>
+                        <img src="image/qris.jpeg" alt="QRIS"
+                            style="width: 100%; max-width: 300px; height: auto; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);" />
+                        <p class="mt-3 text-muted" style="font-size: 14px; font-family: 'Jost', sans-serif;">Silahkan
+                            scan kode QR di atas</p>
                     </div>
                 </div>
             </div>
@@ -2499,41 +2487,8 @@
                                 <div style="margin-top: 5px; text-align: center;"></div>
                             </div>
                         </div>
-                        <hr style="margin-top: 0.5rem; margin-bottom: 0.5rem; border-width: 2px 0px 0px; border-top-style: dashed; border-right-style: initial; border-bottom-style: initial; border-left-style: initial; border-top-color: rgba(0, 0, 0, 0.1); border-right-color: initial; border-bottom-color: initial; border-left-color: initial; border-image: initial;">
-                        <div class="mb-1">
-                            <div class="font-accent text-center" style="font-family: 'Jost', sans-serif !important; font-size: 18px; font-weight: 600;">Kirim Ucapan</div>
-                        </div>
-                        <form class="pt-2 pb-1">
-                            <div class="form-group mb-2">
-                                <label for="inputname" class="small mb-1" style="font-weight: 500;">Nama</label>
-                                <input id="inputname" type="text" placeholder="Nama" required class="form-control" style="font-weight: 600;">
-                            </div>
-                            <div class="form-group mb-2">
-                                <label for="inputcomment" class="small mb-1" style="font-weight: 500;">Komentar atau Ucapan</label>
-                                <textarea id="inputcomment" rows="3" placeholder="Ketik sesuatu..." required
-                                    class="form-control"></textarea>
-                            </div>
-                            <div class="row w-100 d-flex align-items-center justify-content-between mx-auto mt-4 mb-2">
-                                <div class="col-12 px-0">
-                                    <button type="submit" class="btn btn-pink rounded-pill w-100">
-                                        <span>Kirim <i class="icon ph-fill ph-paper-plane-right"></i></span>
-                                    </button>
-                                </div>
-
-                                <!-- <div class="col-12">
-                                    <a href="https://wa.me/628976306381?text=Selamat%20menikah%20Anti%20%26%20Vian%2C%20saya%20dapat%20menghadiri%20acara%20pernikahan%20kalian.%20Semoga%20bahagia%20selalu%21"
-                                    target="_blank" rel="noopener noreferrer"
-                                    class="btn btn-whatsapp rounded-pill w-100"
-                                    style="gap: 8px;">
-                                        WhatsApp <i class="icon ph-fill ph-whatsapp-logo"></i>
-                                    </a>
-                                </div> -->
-                            </div>
-                        </form>
-
-                        <hr style="margin-top: 0.5rem; margin-bottom: 0.5rem; border-width: 2px 0px 0px; border-top-style: dashed; border-right-style: initial; border-bottom-style: initial; border-left-style: initial; border-top-color: rgba(0, 0, 0, 0.1); border-right-color: initial; border-bottom-color: initial; border-left-color: initial; border-image: initial;">
-
-                        <div class="comment py-3" id="list-komentar"></div>
+                        <hr
+                            style="margin-top: 0.5rem; margin-bottom: 0.5rem; border-width: 2px 0px 0px; border-top-style: dashed; border-right-style: initial; border-bottom-style: initial; border-left-style: initial; border-top-color: rgba(0, 0, 0, 0.1); border-right-color: initial; border-bottom-color: initial; border-left-color: initial; border-image: initial;">
                     </div>
 
                     <button onclick="closeModal(rsvpModal)" type="button" class="btn btn-close">
@@ -2602,180 +2557,6 @@
     <!-- not support modal -->
 
     <!-- start script -->
-     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, serverTimestamp, query, orderBy, onSnapshot } from "https://www.gstatic.com/firebasejs/11.9.0/firebase-firestore.js";
-
-        // const firebaseConfig = {
-        //     apiKey: "AIzaSyB1NLvKZgAuW15YXF6qRoX0cirzNHSU4JM",
-        //     authDomain: "vian-azis.firebaseapp.com",
-        //     projectId: "vian-azis",
-        //     storageBucket: "vian-azis.firebasestorage.app",
-        //     messagingSenderId: "331031282787",
-        //     appId: "1:331031282787:web:5c670c81b9e4e415a1e456"
-        // };
-        const firebaseConfig = {
-            apiKey: "AIzaSyA0OWfl64jZ_qiPqG6_bAcZZWY_zxY1E-E",
-            authDomain: "wedding-bc79a.firebaseapp.com",
-            projectId: "wedding-bc79a",
-            storageBucket: "wedding-bc79a.firebasestorage.app",
-            messagingSenderId: "299646064505",
-            appId: "1:299646064505:web:de98fc19083394e775c1a8",
-            measurementId: "G-PFY07PYL69"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-
-        // Format tanggal dari timestamp
-        function formatDate(timestamp) {
-            const date = timestamp?.toDate?.() ?? new Date();
-            return date.toLocaleDateString("id-ID", {
-            day: "numeric", month: "long", year: "numeric"
-            }) + " pukul " + date.toLocaleTimeString("id-ID", {
-            hour: "2-digit", minute: "2-digit"
-            });
-        }
-
-        const guestName = getURLParameter("guest");
-        const guestNameLower = getURLParameter("guest")?.trim().toLowerCase();
-
-        // Fungsi render komentar
-        function renderKomentar(data) {
-            const container = document.getElementById("list-komentar");
-            container.innerHTML = ""; // Kosongkan dulu
-
-            const el = document.createElement("div");
-            el.className = "comment-item mb-2";
-            el.style.border = "1px solid pink";
-            el.innerHTML = `
-                <div class="d-flex">
-                    <div class="mr-2 text-center" style="width: 100% !important">
-                        <p class="mb-0 font-weight-bold">Aris & Sandra</p>
-                        <p class="mb-0" style="text-align: center; font-size: 12px"><i>"Kami mengucapkan terima kasih yang tulus atas segala doa dan ucapan dari teman-teman dan keluarga. Semoga kebahagiaan selalu menyertai kita 💗"</i></p>
-                    </div>
-                </div>
-            `;
-            container.appendChild(el);
-
-            data.forEach(doc => {
-                const d = doc.data();
-                const nama = d.nama || "Tamu";
-                const komentar = d.komentar || "";
-                const waktu = formatDate(d.waktu);
-
-                const isGuest = guestNameLower && guestNameLower === nama.trim().toLowerCase();
-
-                const el = document.createElement("div");
-                el.className = "comment-item mb-2";
-                if (isGuest) {
-                    el.innerHTML = `
-                        <div class="d-flex">
-                            <div class="mr-2" style="width: 100% !important">
-                                <p class="mb-0 font-weight-bold text-right">${nama}</p>
-                                <p class="mb-0" style="text-align: justify;">${komentar}</p>
-                                <small>${waktu}</small>
-                            </div>
-                            <img src="https://ui-avatars.com/api/?size=40&background=random&color=random&name=${encodeURIComponent(nama)}"
-                                alt="${nama}" loading="lazy" class="avatar rounded-circle"
-                                style="height: 30px; width: 30px;">
-                        </div>
-                    `;
-                } else {
-                    el.innerHTML = `
-                        <div class="d-flex w-100">
-                            <img src="https://ui-avatars.com/api/?size=40&background=random&color=random&name=${encodeURIComponent(nama)}"
-                                alt="${nama}" loading="lazy" class="avatar rounded-circle"
-                                style="height: 30px; width: 30px;">
-                            <div class="ml-2" style="width: 100% !important">
-                                <p class="mb-0 font-weight-bold">${nama}</p>
-                                <p class="mb-0" style="text-align: justify;">${komentar}</p>
-                                <small>${waktu}</small>
-                            </div>
-                        </div>
-                    `;
-                }
-                container.appendChild(el);
-            });
-        }
-
-        // Realtime load komentar (dijalankan saat halaman load)
-        const q = query(collection(db, "ucapan"), orderBy("waktu", "desc"));
-        onSnapshot(q, (snapshot) => {
-            renderKomentar(snapshot.docs);
-        });
-
-        // Tangkap form kirim ucapan
-        document.querySelector("form").addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const nama = document.getElementById("inputname").value.trim();
-            const komentar = document.getElementById("inputcomment").value.trim();
-
-            // Daftar kata kotor (contoh, bisa ditambah sesuai kebutuhan)
-            const kataKotor = [
-                "anjing", "bangsat", "babi", "kontol", "memek", "ngentot", "perek", "lonte", "kampret",
-                "setan", "goblok", "bodoh", "tolol", "idiot", "tai", "jembut", "pepek", "pantek",
-                "asu", "bacot", "brengsek", "sinting", "gila", "kntl", "mksd", "bgsd",
-                "fuck", "shit", "bitch", "asshole", "dick", "pussy", "bastard", "faggot", "cunt", "slut",
-                "motherfucker", "nigger", "retard", "whore", "suck", "jerk", "moron", "idiot", "pelacur", 
-                "murahan", "cerai", "banci",
-
-                // Variasi penulisan
-                "anj1ng", "4njing", "4nj1ng", "b4bi", "b@bi", "k0ntol", "kont*l", "mem3k", "m3mek", "ng3ntot",
-                "p3rek", "lont3", "tol0l", "t0lol", "t@i", "t4i", "j3mbut", "p4ntek", "b4cot", "br3ngsek", "s1nting",
-                "f*ck", "f**k", "fuk", "fucc", "fuxk", "sh1t", "sh!t", "biatch", "b1tch", "b!tch", "a55hole",
-                "d1ck", "d!ck", "pus5y", "pu55y", "c*nt", "cnt", "slvt", "wh0re", "sux", "suckk", "jerkk",
-                "n1gger", "ret4rd", "r3tard", "idi0t", "m0ron",
-
-                // Tambahan hinaan pernikahan
-                "pernikahan sampah", "nikah murahan", "nikah settingan", "pasangan murahan", "istri murahan", 
-                "suami banci", "suami gak berguna", "istri pelacur", "nikah demi duit", "modal kawin",
-                "cuma numpang hidup", "ngemis cinta", "nikah dagelan", "pasangan sampah",
-                "gak pantes nikah", "salah pilih", "salah jodoh", "istri jelek", "suami jelek",
-                "ciee kawin kontrak", "kok bisa laku?", "miris liat nikahnya", "pantas ditinggal",
-                "gak akan lama", "nunggu cerai doang", "udah keliatan bakal gagal", "pernikahan gagal",
-                "nikah instan", "drama rumah tangga", "hamil duluan", "hamidun",
-
-                // English marriage insults
-                "fake marriage", "trash couple", "gold digger", "desperate marriage", "cheap wife", "useless husband",
-                "just for money", "attention seekers", "you'll get divorced", "pathetic couple", "mail order wife",
-                "simp husband", "beta male", "nobody wants you", "you married down", "trap marriage",
-                "how long will it last?", "lol that wedding", "what a joke", "fake smile", "just for clout",
-                "waiting for divorce", "he settled", "she's out of his league", "wedding cringe"
-            ];
-
-            // Konversi ke huruf kecil dan cek apakah mengandung kata kotor
-            const komentarLower = komentar.toLowerCase();
-            const mengandungKataKotor = kataKotor.some(kata => komentarLower.includes(kata));
-
-            if (mengandungKataKotor) {
-                alert("Komentar mengandung kata yang tidak pantas. Silakan ubah komentar Anda.");
-                return;
-            }
-
-            if (!nama || !komentar) {
-                alert("Harap isi nama dan komentar.");
-                return;
-            }
-
-            try {
-            await addDoc(collection(db, "ucapan"), {
-                nama: nama,
-                komentar: komentar,
-                waktu: serverTimestamp()
-            });
-
-            if (guestName) {
-                document.getElementById("inputname").value = guestName;
-            }
-            // Kosongkan input setelah kirim
-            document.getElementById("inputcomment").value = "";
-
-            } catch (error) {
-                alert("Gagal menyimpan komentar: " + error.message);
-            }
-        });
-    </script>
 
     <script src="js/theme_app-min.js_v_20248"></script>
 
@@ -2794,27 +2575,27 @@
             tempInput.select();
             document.execCommand("copy");
             document.body.removeChild(tempInput);
-            
+
             var originalHTML = btnElement.innerHTML;
             btnElement.innerHTML = 'Disalin';
-            setTimeout(function() {
+            setTimeout(function () {
                 btnElement.innerHTML = originalHTML;
             }, 2000);
         }
 
         // Gallery Slider Logic
         let currentGalleryIndex = 0;
-        
+
         function moveGallery(direction) {
             const items = document.querySelectorAll('#mainGallerySlider .gallery-item');
             if (items.length === 0) return;
-            
+
             items[currentGalleryIndex].classList.remove('active');
-            
+
             currentGalleryIndex += direction;
             if (currentGalleryIndex >= items.length) currentGalleryIndex = 0;
             if (currentGalleryIndex < 0) currentGalleryIndex = items.length - 1;
-            
+
             items[currentGalleryIndex].classList.add('active');
         }
 
@@ -2830,4 +2611,5 @@
         });
     </script>
 </body>
+
 </html>
